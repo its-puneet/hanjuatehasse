@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hanju ate Hasse | Open mic by Tribe &amp; Toast, 20 Dec 2026, Ludhiana</title>
+  <meta name="description" content="Hanju ate Hasse is an open mic by Tribe &amp; Toast at DMolto Cafe, Ludhiana on 20 December 2026 from 11 AM. Tears, laughter and one mic.">
+  <meta name="theme-color" content="#171436">
+  <meta property="og:title" content="Hanju ate Hasse: open mic, 20 Dec 2026, Ludhiana">
+  <meta property="og:description" content="Tears and laughter, one mic. By Tribe &amp; Toast at DMolto Cafe from 11 AM.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <script src="js/boot.js"></script>
+  <script src="js/event.js" defer></script>
+  <script src="js/countdown.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/scene.js" defer></script>
+  <script src="js/landing.js" defer></script>
+</head>
+<body>
+  <canvas id="scene" class="scene" aria-hidden="true"></canvas>
+
+  <header class="site-head" id="site-head">
+    <a class="brand" href="#top" aria-label="Hanju ate Hasse, back to top">
+      <span class="brand__tear">Hanju</span> <span class="brand__ate">ate</span> <span class="brand__laugh">Hasse</span>
+    </a>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#about">The mic</a>
+      <a href="#details">Details</a>
+      <a href="#perform">Perform</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero__inner">
+        <p class="hero__host">Tribe &amp; Toast presents an open mic</p>
+        <h1 class="title" id="title">
+          <span class="title__word title__word--tear">Hanju</span>
+          <span class="title__ate">ate</span>
+          <span class="title__word title__word--laugh">Hasse</span>
+        </h1>
+        <p class="hero__when">
+          <strong>Sunday, 20 December 2026</strong>, from 11 AM<br>
+          DMolto Cafe, Ludhiana
+        </p>
+
+        <div class="cd" id="countdown" role="timer" aria-label="Countdown to the event">
+          <div class="cd__tile"><span class="cd__num" data-unit="days"><span class="cd__cur">--</span></span><span class="cd__label">Days</span></div>
+          <div class="cd__tile"><span class="cd__num" data-unit="hours"><span class="cd__cur">--</span></span><span class="cd__label">Hours</span></div>
+          <div class="cd__tile"><span class="cd__num" data-unit="minutes"><span class="cd__cur">--</span></span><span class="cd__label">Minutes</span></div>
+          <div class="cd__tile cd__tile--sec"><span class="cd__num" data-unit="seconds"><span class="cd__cur">--</span></span><span class="cd__label">Seconds</span></div>
+        </div>
+        <p class="cd-msg" id="countdown-msg" hidden></p>
+        <noscript><p class="cd-msg">Doors open on 20 December 2026 at 11 AM, DMolto Cafe, Ludhiana.</p></noscript>
+
+        <div class="hero__actions">
+          <button class="btn btn--laugh" type="button" data-calendar>Add to calendar</button>
+          <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=DMolto%20Cafe%20Ludhiana" target="_blank" rel="noopener noreferrer">Get directions</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-h">
+      <div class="section__head reveal">
+        <h2 id="about-h">One mic with room for both</h2>
+        <p>Hanju ate Hasse means tears and laughter. Stand up with a poem that hurts, a joke that lands, a song you wrote last week, or a story you have never told on a stage. Everyone in the room is there to listen.</p>
+      </div>
+      <div class="about-grid" data-stagger>
+        <article class="stub stub--tear reveal">
+          <h3>Hanju</h3>
+          <p>Poems, shayari and stories that make the room go quiet.</p>
+        </article>
+        <article class="stub stub--laugh reveal">
+          <h3>Hasse</h3>
+          <p>Stand-up, banter and anything that gets a proper laugh.</p>
+        </article>
+        <article class="stub stub--toast reveal">
+          <h3>Toast</h3>
+          <p>Original songs, covers, guitars and beats. Bring an instrument or just your voice.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="details" aria-labelledby="details-h">
+      <div class="section__head reveal"><h2 id="details-h">Plan your afternoon</h2></div>
+      <dl class="facts" data-stagger>
+        <div class="fact reveal"><dt>Date</dt><dd>Sunday, 20 December 2026</dd></div>
+        <div class="fact reveal"><dt>Time</dt><dd>11 AM onwards</dd></div>
+        <div class="fact reveal"><dt>Place</dt><dd>DMolto Cafe, Ludhiana</dd></div>
+        <div class="fact reveal"><dt>Hosted by</dt><dd>Tribe &amp; Toast</dd></div>
+      </dl>
+    </section>
+
+    <section class="section section--cta" id="perform" aria-labelledby="perform-h">
+      <div class="section__head reveal">
+        <h2 id="perform-h">Performing? Your ticket is personal.</h2>
+        <p>Tribe &amp; Toast sends every performer a private ticket link with their photo, name, genre, a short bio and a QR code. Open it on your phone and share it to your Instagram story so your people know where to find you.</p>
+      </div>
+      <div class="hero__actions reveal">
+        <a class="btn btn--tear" href="ticket.html#demo">See a sample ticket</a>
+        <button class="btn btn--ghost" type="button" data-calendar>Save the date</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p>Tribe &amp; Toast. Hanju ate Hasse, 20 December 2026.</p>
+  </footer>
+</body>
+</html>

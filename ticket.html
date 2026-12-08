@@ -1,0 +1,109 @@
+
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Your ticket | Hanju ate Hasse</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#171436">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/ticket.css">
+  <script src="js/event.js" defer></script>
+  <script src="js/countdown.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/qr.js" defer></script>
+  <script src="js/ticketdata.js" defer></script>
+  <script src="js/story.js" defer></script>
+  <script src="js/ticket.js" defer></script>
+</head>
+<body class="ticket-page">
+  <div class="stage">
+    <p class="state" id="state-loading">Fetching your ticket...</p>
+
+    <div class="state state--error" id="state-error" hidden>
+      <h1>We could not open this ticket</h1>
+      <p id="error-text">The link may be incomplete. Ask Tribe &amp; Toast to send it again.</p>
+      <a class="btn btn--laugh" href="index.html">See the event</a>
+    </div>
+
+    <p class="demo-note" id="demo-note" hidden>This is a sample ticket. Every performer gets one with their own photo, name and bio.</p>
+
+    <div class="float">
+    <article class="ticket" id="ticket" hidden aria-label="Performer ticket">
+      <div class="ticket__main">
+        <p class="ticket__host">Tribe &amp; Toast presents</p>
+        <h1 class="ticket__title">
+          <span class="t-tear">Hanju</span> <span class="t-ate">ate</span> <span class="t-laugh">Hasse</span>
+        </h1>
+        <p class="ticket__admit">Performer pass, open mic</p>
+
+        <div class="ticket__who">
+          <p class="ticket__label">On the mic</p>
+          <div class="ticket__id">
+            <div class="photo" id="t-photo-frame">
+              <img id="t-photo" alt="" width="96" height="96" hidden>
+              <svg class="photo__ph" id="t-photo-ph" viewBox="0 0 96 96" aria-hidden="true">
+                <circle cx="48" cy="36" r="17"></circle>
+                <path d="M14 96c0-20 15-34 34-34s34 14 34 34z"></path>
+              </svg>
+            </div>
+            <div class="ticket__idtext">
+              <h2 id="t-name"></h2>
+              <p class="badge" id="t-genre"></p>
+            </div>
+          </div>
+          <p class="ticket__about" id="t-about"></p>
+          <p class="ticket__handle" id="t-handle" hidden></p>
+        </div>
+      </div>
+
+      <div class="ticket__stub">
+        <dl class="ticket__facts">
+          <div><dt>Date</dt><dd>20 December 2026</dd></div>
+          <div><dt>Time</dt><dd>11 AM onwards</dd></div>
+          <div><dt>Place</dt><dd>DMolto Cafe, Ludhiana</dd></div>
+          <div id="t-slot-row" hidden><dt>Your slot</dt><dd id="t-slot"></dd></div>
+        </dl>
+        <div class="ticket__qr">
+          <canvas id="t-qr" width="1" height="1" role="img" aria-label="QR code that opens this ticket"></canvas>
+          <p id="t-code"></p>
+        </div>
+        <p class="ticket__countdown" id="t-countdown"></p>
+      </div>
+    </article>
+    </div>
+
+    <div class="actions" id="actions" hidden>
+      <button class="btn btn--laugh" type="button" id="btn-story">Share to Instagram story</button>
+      <div class="actions__row">
+        <button class="btn btn--ghost" type="button" id="btn-calendar">Add to calendar</button>
+        <button class="btn btn--ghost" type="button" id="btn-copy">Copy ticket link</button>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="story-dialog" aria-labelledby="story-h">
+    <div class="dialog__body">
+      <h2 id="story-h">Your story is ready</h2>
+      <img id="story-img" class="story-preview" alt="Preview of your Instagram story image" width="270" height="480">
+      <p class="story-help">Tap Share, then choose Instagram and Stories. If your phone does not offer that, save the image and add it to a new story from your gallery. The QR code in the story opens the event page.</p>
+      <a class="btn btn--ghost" id="story-open-ig" href="instagram://story-camera" hidden>Open Instagram story camera</a>
+      <div class="dialog__actions">
+        <button class="btn btn--ghost" type="button" id="story-close">Close</button>
+        <button class="btn btn--tear" type="button" id="story-save">Save image</button>
+        <button class="btn btn--laugh" type="button" id="story-share">Share</button>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript><p class="state">This ticket needs JavaScript to load.</p></noscript>
+</body>
+</html>

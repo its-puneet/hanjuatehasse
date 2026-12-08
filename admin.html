@@ -1,0 +1,157 @@
+
+
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ticket desk | Hanju ate Hasse</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#171436">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/event.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/qr.js" defer></script>
+  <script src="js/ticketdata.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body class="admin">
+  <section class="login" id="gate" hidden>
+    <form class="login__box" id="gate-form" autocomplete="on">
+      <h1 id="gate-title">Ticket desk</h1>
+      <p id="gate-intro"></p>
+      <div class="field">
+        <label for="g-user">Username</label>
+        <input id="g-user" name="username" autocomplete="username" required minlength="3" maxlength="32" spellcheck="false" autocapitalize="none">
+      </div>
+      <div class="field">
+        <label for="g-pass">Password</label>
+        <input id="g-pass" name="password" type="password" autocomplete="current-password" required maxlength="128">
+        <span class="hint" id="g-pass-hint" hidden>At least 8 characters. Pick one only you know.</span>
+      </div>
+      <div class="field" id="g-confirm-row" hidden>
+        <label for="g-confirm">Confirm password</label>
+        <input id="g-confirm" type="password" autocomplete="new-password" maxlength="128">
+      </div>
+      <p class="error" id="gate-error" role="alert" hidden></p>
+      <button class="btn btn--laugh" type="submit" id="gate-btn">Sign in</button>
+      <button class="link-btn" type="button" id="btn-forgot" hidden>Forgot your password? Reset this device</button>
+    </form>
+  </section>
+
+  <div class="app" id="app" hidden>
+    <header class="bar">
+      <h1>Ticket desk</h1>
+      <div class="bar__actions">
+        <button class="btn btn--ghost btn--small" type="button" id="btn-backup">Back up</button>
+        <button class="btn btn--ghost btn--small" type="button" id="btn-restore">Restore</button>
+        <button class="btn btn--ghost btn--small" type="button" id="btn-export">Export CSV</button>
+        <button class="btn btn--ghost btn--small" type="button" id="btn-logout">Sign out</button>
+        <input type="file" id="restore-file" accept="application/json,.json" hidden>
+      </div>
+    </header>
+
+    <p class="notice">Tickets are saved in this browser only. Use <strong>Back up</strong> now and then, and before clearing browser data.</p>
+
+    <main>
+      <dl class="stats" id="stats">
+        <div><dt>Tickets</dt><dd id="s-total">0</dd></div>
+        <div><dt>Checked in</dt><dd id="s-in">0</dd></div>
+        <div><dt>With a photo</dt><dd id="s-photo">0</dd></div>
+        <div><dt>Most common genre</dt><dd id="s-genre">None yet</dd></div>
+      </dl>
+
+      <div class="toolbar">
+        <div class="field toolbar__search">
+          <label for="q" class="vh">Search tickets</label>
+          <input id="q" type="search" placeholder="Search name, handle or code" maxlength="60">
+        </div>
+        <div class="field">
+          <label for="genre-filter" class="vh">Filter by genre</label>
+          <select id="genre-filter"><option value="">All genres</option></select>
+        </div>
+        <button class="btn btn--laugh" type="button" id="btn-new">New ticket</button>
+      </div>
+
+      <div class="empty" id="empty" hidden>
+        <p id="empty-text"></p>
+        <button class="btn btn--tear btn--small" type="button" id="btn-sample" hidden>Add a sample performer</button>
+      </div>
+      <ul class="rows" id="rows" aria-live="polite"></ul>
+    </main>
+  </div>
+
+  <dialog id="editor" aria-labelledby="editor-h">
+    <form class="dialog__body" id="editor-form" autocomplete="off">
+      <h2 id="editor-h">New ticket</h2>
+      <div class="field"><label for="f-name">Performer name</label><input id="f-name" required maxlength="40"></div>
+      <div class="field"><label for="f-genre">Genre</label><select id="f-genre" required></select></div>
+      <div class="field">
+        <span class="label">Photo (optional)</span>
+        <div class="photo-field">
+          <div class="avatar avatar--lg" id="f-photo-preview">
+            <img id="f-photo-img" alt="" width="96" height="96" hidden>
+            <svg class="avatar__ph" id="f-photo-ph" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="36" r="17"></circle><path d="M14 96c0-20 15-34 34-34s34 14 34 34z"></path></svg>
+          </div>
+          <div class="photo-field__controls">
+            <label class="btn btn--ghost btn--small" for="f-photo">Choose photo</label>
+            <input class="vh" type="file" id="f-photo" accept="image/*">
+            <button class="btn btn--ghost btn--small" type="button" id="f-photo-clear" hidden>Remove photo</button>
+          </div>
+        </div>
+        <span class="hint">Cropped to a square and shrunk to 96 pixels so the ticket link stays short. Until you add one, the ticket shows a placeholder.</span>
+      </div>
+      <div class="field">
+        <label for="f-about">A little about them</label>
+        <textarea id="f-about" maxlength="160"></textarea>
+        <span class="hint" id="about-count">0 of 160</span>
+      </div>
+      <div class="field"><label for="f-handle">Instagram handle (optional)</label><input id="f-handle" maxlength="31" placeholder="name.surname"></div>
+      <div class="field"><label for="f-slot">Slot (optional)</label><input id="f-slot" maxlength="30" placeholder="Around 1:30 PM"></div>
+      <p class="error" id="editor-error" role="alert" hidden></p>
+      <div class="dialog__actions">
+        <button class="btn btn--ghost" type="button" id="editor-cancel">Cancel</button>
+        <button class="btn btn--laugh" type="submit" id="editor-save">Save ticket</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="qr-dialog" aria-labelledby="qr-h">
+    <div class="dialog__body">
+      <h2 id="qr-h">Ticket link</h2>
+      <p id="qr-who"></p>
+      <canvas id="qr-canvas" class="qr" width="1" height="1" role="img" aria-label="QR code for this ticket"></canvas>
+      <div class="field"><label for="qr-link">Link to send</label><input id="qr-link" readonly></div>
+      <p class="hint" id="qr-note"></p>
+      <div class="dialog__actions">
+        <button class="btn btn--ghost" type="button" id="qr-close">Close</button>
+        <button class="btn btn--ghost" type="button" id="qr-download">Save QR image</button>
+        <button class="btn btn--ghost" type="button" id="qr-share" hidden>Share link</button>
+        <a class="btn btn--tear" id="qr-open" href="ticket.html" target="_blank" rel="noopener noreferrer">Open ticket</a>
+        <button class="btn btn--laugh" type="button" id="qr-copy">Copy link</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-h">
+    <div class="dialog__body">
+      <h2 id="confirm-h"></h2>
+      <p id="confirm-text"></p>
+      <div class="dialog__actions">
+        <button class="btn btn--ghost" type="button" id="confirm-cancel">Cancel</button>
+        <button class="btn btn--danger" type="button" id="confirm-ok"></button>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript><p class="notice">The ticket desk needs JavaScript.</p></noscript>
+</body>
+</html>
